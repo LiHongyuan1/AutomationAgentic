@@ -1,0 +1,48 @@
+# =========================================================================
+# 无线充电 + 用户手册 — 深层菜单探索测试
+#
+# 核心能力展示: Agent 自动导航到目标（即使目标在2-3级子菜单中）
+# 通过 explore: true 启用 ReAct 自主探索
+# =========================================================================
+
+name: "无线充电开关切换 + 用户手册打开"
+module: settings
+severity: P1
+tags: [regression, explore]
+expected_result: "无线充电开关正常切换，用户手册正常打开"
+
+steps:
+  # ── Step 1: 从首页自主导航到无线充电开关 ──
+  - action: tap
+    target: "无线充电开关按钮"
+    description: "在设置菜单中找到无线充电开关并点击"
+    explore: true            # ★ 启用自主探索模式
+    max_explore_steps: 8     # ★ 最多探索8步（设置→充电管理→无线充电）
+    timeout: 30
+
+  # ── Step 2: 验证充电状态已切换 ──
+  - action: assert
+    type: visual
+    condition: "无线充电开关状态发生了变化（从开到关 或 从关到开），按钮颜色或文字有改变"
+    description: "验证无线充电开关切换成功"
+    timeout: 5
+
+  # ── Step 3: 自主导航到用户手册 ──
+  - action: tap
+    target: "用户手册按钮"
+    description: "在设置或帮助菜单中找到用户手册并点击打开"
+    explore: true            # ★ 再次使用探索模式
+    max_explore_steps: 6
+    timeout: 20
+
+  # ── Step 4: 验证用户手册已打开 ──
+  - action: assert
+    type: visual
+    condition: "用户手册界面已打开，显示帮助文档、使用说明或FAQ内容"
+    description: "验证用户手册正常显示"
+    timeout: 10
+
+  # ── Step 5: 返回首页 ──
+  - action: key
+    keycode: "HOME"
+    description: "返回首页"

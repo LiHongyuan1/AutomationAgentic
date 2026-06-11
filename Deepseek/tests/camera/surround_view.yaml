@@ -1,0 +1,38 @@
+metadata:
+  name: "全景影像显示验证"
+  description: "验证挂倒挡时全景影像系统正常启动并显示画面"
+  module: "摄像头/影像"
+  severity: P0
+  tags: [camera, P0, smoke]
+  timeout: 20
+
+preconditions:
+  - "车机已开机"
+  - "全景影像系统已配置"
+  - "摄像头连接正常"
+
+test_steps:
+  - id: 1
+    action: adb
+    command: "shell am start -n com.example.camera/.SurroundViewActivity"
+    description: "启动全景影像应用 (或通过CAN信号触发)"
+
+  - id: 2
+    action: wait
+    condition: "全景影像画面已显示，包括前后左右摄像头视图"
+    timeout: 8
+    description: "等待全景影像加载"
+
+  - id: 3
+    action: assert
+    type: visual
+    condition: "屏幕显示了360度全景影像或分屏摄像头画面，画面不是黑屏"
+    description: "验证全景影像正常显示"
+
+  - id: 4
+    action: assert
+    type: visual
+    condition: "画面中包含了车辆俯视图或至少2个方向的摄像头画面"
+    description: "验证多摄像头画面完整性"
+
+expected_result: "全景影像系统正常启动，所有摄像头画面正常显示"

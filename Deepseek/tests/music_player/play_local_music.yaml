@@ -1,0 +1,66 @@
+# ============================================================
+# AI Agent 测试用例: 播放本地音乐
+# 格式: YAML (推荐)
+# ============================================================
+
+metadata:
+  name: "播放本地音乐"
+  description: "验证用户可以通过点击进入音乐应用并播放本地歌曲"
+  module: "音乐播放器"
+  severity: P0
+  tags: [smoke, music, P0]
+  timeout: 60
+
+preconditions:
+  - "车机已开机并处于主屏幕"
+  - "存储设备中有至少一首本地音乐文件"
+
+test_steps:
+  # 步骤1: 进入音乐应用
+  - id: 1
+    action: tap
+    target: "音乐图标或媒体图标"
+    description: "点击音乐图标进入音乐应用"
+
+  # 步骤2: 等待加载
+  - id: 2
+    action: wait
+    condition: "音乐应用界面已加载，显示歌曲列表或推荐内容"
+    timeout: 10
+    description: "等待音乐应用加载完成"
+
+  # 步骤3: 验证主界面
+  - id: 3
+    action: assert
+    type: visual
+    condition: "页面显示了音乐相关界面，包含曲库/歌单/本地音乐等分类入口"
+    description: "验证音乐主界面显示正常"
+
+  # 步骤4: 进入本地音乐
+  - id: 4
+    action: tap
+    target: "'本地音乐'按钮或标签"
+    description: "点击本地音乐标签"
+
+  # 步骤5: 验证本地音乐列表
+  - id: 5
+    action: assert
+    type: visual
+    condition: "显示了本地音乐列表，包含至少一首歌曲，或显示'暂无本地音乐'的空状态提示"
+    description: "验证本地音乐页面显示"
+
+  # 步骤6: 播放第一首歌 (如果有)
+  - id: 6
+    action: tap
+    target: "第一首歌曲或播放全部按钮"
+    description: "点击第一首歌曲开始播放"
+    continue_on_failure: true  # 没有歌曲也继续
+
+  # 步骤7: 验证播放状态
+  - id: 7
+    action: assert
+    type: visual
+    condition: "页面底部或中部显示了播放控制界面，包含播放/暂停按钮、歌曲进度条、歌曲名称等信息"
+    description: "验证播放界面和控制按钮显示"
+
+expected_result: "成功进入音乐应用，浏览本地音乐列表，并能开始播放歌曲"

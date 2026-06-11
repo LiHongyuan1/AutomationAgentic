@@ -1,0 +1,43 @@
+# ==============================================================
+# 语音导航测试用例 — 纯YAML，无需编写任何Python代码
+# ==============================================================
+
+id: TC_VOICE_NAVI_001
+name: "语音导航到目的地 — 正常流程"
+module: voice_navigation
+severity: critical
+tags: [voice, navigation, smoke]
+timeout: 30s
+retry: 1
+
+setup:
+  - action: "确保导航应用在前台运行"
+  - action: "确保GPS信号正常，当前位置已定位"
+
+steps:
+  - step_id: 1
+    do: "点击屏幕底部的语音助手按钮"
+    observe: "语音助手界面弹出，显示麦克风图标或'请说话'提示"
+    judge: visual
+    timeout: 5s
+
+  - step_id: 2
+    do: "通过TTS播放语音：'导航到天安门广场'"
+    observe: "系统语音识别结果中应包含'天安门'或'天安门广场'"
+    judge: asr
+    expect_keywords: ["天安门", "导航"]
+
+  - step_id: 3
+    observe: "屏幕应显示天安门广场的导航路线规划，包含距离和预计到达时间"
+    judge: visual
+    timeout: 15s
+
+  - step_id: 4
+    observe: "系统应通过语音回复确认导航目的地"
+    judge: tts
+    timeout: 10s
+    expect_keywords: ["天安门", "导航", "开始"]
+
+teardown:
+  - action: "点击返回按钮"
+  - action: "返回主屏幕"

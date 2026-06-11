@@ -1,0 +1,29 @@
+metadata:
+  name: "导航语音播报验证"
+  description: "验证车机TTS导航播报功能，触发导航指令后录制播报并验证内容正确"
+  module: "语音助手"
+  severity: P1
+  tags: [voice, tts, P1]
+  timeout: 30
+
+preconditions:
+  - "车机已开机"
+  - "导航应用已安装"
+  - "已设置导航路线"
+
+test_steps:
+  - id: 1
+    action: verify_tts
+    trigger: "模拟即将到达转弯点，触发导航播报"
+    expected_text: "前方300米后右转"
+    record_duration: 8
+    description: "触发导航TTS播报并验证内容"
+
+  - id: 2
+    action: verify_tts
+    trigger: "触发下一段导航播报"
+    expected_text: "请保持直行"
+    record_duration: 5
+    description: "验证连续播报的稳定性"
+
+expected_result: "导航语音播报内容正确、清晰、完整，语义与期望一致"

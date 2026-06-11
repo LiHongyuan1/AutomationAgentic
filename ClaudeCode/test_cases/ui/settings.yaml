@@ -1,0 +1,36 @@
+# ==============================================================
+# 设置模块 UI 功能测试
+# ==============================================================
+
+id: TC_UI_SET_001
+name: "进入系统设置菜单"
+module: settings_ui
+severity: medium
+tags: [ui, settings]
+timeout: 15s
+
+setup:
+  - action: "确保在主屏幕"
+
+steps:
+  - step_id: 1
+    do: "点击设置图标或菜单按钮"
+    observe: "设置菜单界面打开，显示设置选项列表"
+    judge: visual
+
+  - step_id: 2
+    do: "点击'显示'或'屏幕'设置选项"
+    observe: "显示设置界面打开，包含亮度、主题等选项"
+    judge: visual
+
+  - step_id: 3
+    do: "点击'声音'设置选项"
+    observe: "声音设置界面打开，包含音量、均衡器等选项"
+    judge: visual
+
+  - step_id: 4
+    observe: "确认设置菜单可以正常滚动浏览"
+    judge: visual
+
+teardown:
+  - action: "返回主屏幕"

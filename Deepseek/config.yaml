@@ -1,0 +1,75 @@
+# ============================================================
+# AI Agent 智能座舱测试框架 — 全局配置
+# ============================================================
+
+# --- 被测设备 ---
+device:
+  adb_serial: "auto"           # ADB 设备序列号，auto=自动检测
+  adb_mode: "usb"              # usb | tcp (USB连接 或 网络ADB)
+  tcp_host: "192.168.1.100"    # 网络ADB时的IP
+  tcp_port: 5555                # 网络ADB端口
+  screen_width: 1920
+  screen_height: 720            # 车机常见分辨率
+
+# --- LLM 配置 (AI 大脑) ---
+llm:
+  provider: "openai"            # openai | anthropic | ollama | lite_llm
+  model: "gpt-4o"               # 推荐多模态模型 (需支持 vision)
+  api_key: "${OPENAI_API_KEY}"  # 环境变量引用
+  base_url: ""                  # 代理地址 (可选)
+  temperature: 0.1              # 低温度 = 确定性高
+  max_tokens: 4096
+  # 备选模型 (当主模型不可用时)
+  fallback_model: "claude-3-5-sonnet-20241022"
+
+  # 不同任务可用不同模型 (节省成本)
+  task_models:
+    vision: "gpt-4o"            # 视觉理解需要强模型
+    reasoning: "gpt-4o-mini"    # 简单推理可用便宜模型
+    assertion: "gpt-4o"         # 断言判定需要强模型
+
+# --- PaddleOCR ---
+ocr:
+  lang: "ch"                    # ch | en | ch_en
+  use_gpu: true
+  det_db_thresh: 0.3
+  rec_thresh: 0.5
+
+# --- 摄像头 ---
+camera:
+  enabled: false                # 是否有外接摄像头
+  camera_id: 0
+  capture_resolution: [1920, 1080]
+
+# --- TTS (语音合成) ---
+tts:
+  engine: "edge"                # edge | azure | baidu | xunfei
+  voice: "zh-CN-XiaoxiaoNeural"
+  rate: 1.0                     # 语速
+
+# --- ASR (语音识别) ---
+asr:
+  engine: "whisper"             # whisper | azure | baidu | xunfei
+  model: "base"                 # tiny | base | small | medium | large
+  language: "zh"
+
+# --- 测试执行 ---
+execution:
+  step_delay: 0.5               # 步骤间延迟 (秒)
+  default_timeout: 30           # 默认超时 (秒)
+  max_retry: 2                  # 失败重试次数
+  screenshot_on_failure: true   # 失败时保存截图
+  save_agent_trace: true        # 保存 Agent 决策链路
+
+  # 并行策略
+  parallel:
+    enabled: false
+    workers: 2                  # pytest-xdist workers
+
+# --- 报告 ---
+report:
+  format: ["html", "allure"]    # html | allure | json
+  output_dir: "reports"
+  include_screenshots: true
+  include_agent_trace: true
+  ai_summary: true              # AI 生成测试摘要

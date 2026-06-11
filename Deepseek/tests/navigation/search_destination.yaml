@@ -1,0 +1,52 @@
+metadata:
+  name: "搜索导航目的地"
+  description: "验证用户可以在导航应用中搜索目的地并查看路线"
+  module: "导航"
+  severity: P0
+  tags: [smoke, navigation, search, P0]
+  timeout: 45
+
+preconditions:
+  - "车机已开机并处于主屏幕"
+  - "GPS信号正常 (或模拟GPS)"
+
+test_steps:
+  - id: 1
+    action: tap
+    target: "导航图标"
+    description: "点击进入导航应用"
+
+  - id: 2
+    action: wait
+    condition: "导航地图界面已加载，地图可见"
+    timeout: 15
+    description: "等待地图加载"
+
+  - id: 3
+    action: assert
+    type: visual
+    condition: "显示了地图界面，包含搜索框或搜索入口"
+    description: "验证导航主界面"
+
+  - id: 4
+    action: tap
+    target: "搜索框或搜索图标"
+    description: "点击搜索框"
+
+  - id: 5
+    action: input
+    value: "北京天安门"
+    description: "输入目的地"
+
+  - id: 6
+    action: tap
+    target: "搜索按钮"
+    description: "触发搜索"
+
+  - id: 7
+    action: assert
+    type: visual
+    condition: "搜索结果包含'天安门'相关地点，或者显示了开始导航的按钮"
+    description: "验证搜索结果"
+
+expected_result: "成功搜索到天安门相关目的地，可以查看详情或开始导航"

@@ -1,0 +1,39 @@
+# ==============================================================
+# 语音媒体控制测试用例
+# ==============================================================
+
+id: TC_VOICE_MEDIA_001
+name: "语音控制音乐播放 — 切歌功能"
+module: voice_media
+severity: high
+tags: [voice, media]
+timeout: 25s
+
+setup:
+  - action: "确保媒体播放器已打开并正在播放音乐"
+
+steps:
+  - step_id: 1
+    do: "点击方向盘或屏幕上的语音按钮"
+    observe: "语音识别界面激活，显示正在聆听状态"
+    judge: visual
+
+  - step_id: 2
+    do: "通过TTS播放语音：'下一首'"
+    observe: "系统识别为切歌指令"
+    judge: asr
+    expect_keywords: ["下一首", "切歌"]
+
+  - step_id: 3
+    observe: "音乐播放器切换到下一首歌曲，屏幕显示新的歌曲名和封面"
+    judge: visual
+    timeout: 8s
+
+  - step_id: 4
+    observe: "系统语音回复：'好的，已为您切换下一首'或类似确认"
+    judge: tts
+    timeout: 5s
+    expect_keywords: ["下一首", "切换"]
+
+teardown:
+  - action: "返回主屏幕"

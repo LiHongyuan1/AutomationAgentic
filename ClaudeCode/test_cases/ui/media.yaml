@@ -1,0 +1,38 @@
+# ==============================================================
+# 媒体模块 UI 功能测试
+# ==============================================================
+
+id: TC_UI_MEDIA_001
+name: "音乐播放界面元素检查"
+module: media_ui
+severity: medium
+tags: [ui, media]
+timeout: 20s
+
+setup:
+  - action: "打开媒体/音乐应用"
+
+steps:
+  - step_id: 1
+    observe: "媒体界面应显示歌曲列表或当前播放信息"
+    judge: visual
+
+  - step_id: 2
+    do: "点击一首歌曲开始播放"
+    observe: "歌曲开始播放，进度条开始移动"
+    judge: visual
+    timeout: 5s
+
+  - step_id: 3
+    do: "点击暂停按钮"
+    observe: "歌曲暂停，进度条停止移动，按钮变为播放图标"
+    judge: visual
+
+  - step_id: 4
+    do: "点击下一首按钮"
+    observe: "切换到下一首歌曲，歌曲名称和封面变更"
+    judge: visual
+    timeout: 5s
+
+teardown:
+  - action: "返回主屏幕"

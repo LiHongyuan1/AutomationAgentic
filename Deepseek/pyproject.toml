@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=75.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "automation-agentic"
+version = "0.1.0"
+description = "AI Agent-based testing framework for automotive smart cockpit"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Smart Cockpit QA Team" }]
+
+dependencies = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "pytest-html>=4.1",
+    "pytest-xdist>=3.6",
+    "pyyaml>=6.0",
+    "pydantic>=2.10",
+    "httpx>=0.28",
+    "anthropic>=0.42",
+    "opencv-python>=4.10",
+    "Pillow>=11.0",
+    "numpy>=2.1",
+    "python-dotenv>=1.0",
+    "loguru>=0.7",
+    "rich>=13.9",
+    "sounddevice>=0.5",
+    "scipy>=1.14",
+    "edge-tts>=6.1",
+    "openai-whisper>=20240930",
+]
+
+[project.optional-dependencies]
+ocr = [
+    "paddlepaddle>=3.0.0",
+    "paddleocr>=2.9",
+]
+adb = [
+    "adb-shell>=0.4",
+    "pure-python-adb>=0.3",
+]
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*", "conftest*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true

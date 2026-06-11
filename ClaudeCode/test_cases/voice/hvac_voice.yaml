@@ -1,0 +1,39 @@
+# ==============================================================
+# 语音空调控制测试用例
+# ==============================================================
+
+id: TC_VOICE_HVAC_001
+name: "语音调节空调温度"
+module: voice_hvac
+severity: high
+tags: [voice, hvac]
+timeout: 20s
+
+setup:
+  - action: "确保空调控制界面可访问"
+
+steps:
+  - step_id: 1
+    do: "点击语音助手按钮"
+    observe: "语音助手激活，显示'请说话'"
+    judge: visual
+
+  - step_id: 2
+    do: "通过TTS播放语音：'把温度调到24度'"
+    observe: "语音识别应包含温度和调节意图"
+    judge: asr
+    expect_keywords: ["温度", "24"]
+
+  - step_id: 3
+    observe: "空调温度显示应变为24度"
+    judge: ocr
+    timeout: 8s
+
+  - step_id: 4
+    observe: "系统语音确认温度已调节"
+    judge: tts
+    timeout: 5s
+    expect_keywords: ["温度", "24"]
+
+teardown:
+  - action: "返回主屏幕"

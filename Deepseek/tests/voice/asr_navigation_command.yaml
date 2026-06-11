@@ -1,0 +1,39 @@
+metadata:
+  name: "语音指令打开导航"
+  description: "验证车机可以正确识别语音指令'打开导航'并执行相应操作"
+  module: "语音助手"
+  severity: P0
+  tags: [voice, asr, P0, smoke]
+  timeout: 30
+
+preconditions:
+  - "车机已开机并处于主屏幕"
+  - "语音助手功能已激活"
+  - "麦克风权限已授权"
+
+test_steps:
+  - id: 1
+    action: screenshot
+    target: "语音测试前"
+    description: "记录说话前的屏幕状态"
+
+  - id: 2
+    action: speak
+    text: "打开导航"
+    expected_action: "导航应用被打开，显示地图界面"
+    expected_response: "打开导航"
+    description: "对车机说'打开导航'"
+
+  - id: 3
+    action: wait
+    condition: "导航应用已打开或屏幕内容发生了变化"
+    timeout: 8
+    description: "等待车机响应语音指令"
+
+  - id: 4
+    action: assert
+    type: visual
+    condition: "导航应用已打开，显示了地图界面，或者弹出了语音识别结果"
+    description: "验证语音指令被正确执行"
+
+expected_result: "车机正确识别'打开导航'语音指令，并打开了导航应用"

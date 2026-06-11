@@ -1,0 +1,64 @@
+# ==============================================================
+# 端到端场景 — 模拟日常驾驶完整流程
+# ==============================================================
+
+id: TC_E2E_DAILY_001
+name: "日常通勤完整场景模拟"
+module: e2e_daily_drive
+severity: critical
+tags: [e2e, smoke]
+timeout: 120s
+stop_on_failure: true
+
+setup:
+  - action: "确保所有应用处于初始状态"
+  - action: "确保GPS信号正常"
+  - action: "确保网络连接正常"
+
+steps:
+  # ── 出发前：导航设置 ──
+  - step_id: 1
+    do: "通过TTS播放语音：'导航到公司'"
+    observe: "语音识别结果应包含'导航'和'公司'"
+    judge: asr
+    expect_keywords: ["导航", "公司"]
+
+  - step_id: 2
+    observe: "导航界面显示路线规划"
+    judge: visual
+    timeout: 10s
+
+  # ── 驾驶中：媒体播放 ──
+  - step_id: 3
+    do: "通过TTS播放语音：'播放周杰伦的歌曲'"
+    observe: "语音识别结果应包含'播放'和'周杰伦'"
+    judge: asr
+    expect_keywords: ["播放", "周杰伦"]
+
+  - step_id: 4
+    observe: "媒体播放器开始播放音乐，导航仍在后台运行"
+    judge: visual
+    timeout: 8s
+
+  # ── 驾驶中：空调调节 ──
+  - step_id: 5
+    do: "通过TTS播放语音：'我有点热'"
+    observe: "语音识别应理解为调节温度的意图"
+    judge: asr
+    expect_keywords: ["热", "温度"]
+
+  - step_id: 6
+    observe: "空调温度自动降低，或系统询问期望温度"
+    judge: visual
+    timeout: 8s
+
+  # ── 确认导航持续 ──
+  - step_id: 7
+    observe: "确认导航仍在运行，未因其他操作中断"
+    judge: visual
+    timeout: 5s
+
+teardown:
+  - action: "退出导航"
+  - action: "停止音乐播放"
+  - action: "返回主屏幕"
